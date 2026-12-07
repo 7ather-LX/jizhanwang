@@ -2825,6 +2825,28 @@ var Game = {
       Progress.save();
       refreshMultiRoster();
       Game.showBanner('测试存档：基娘 / 耄耋娘化 已解锁', 2.2, { y: 132, size: 30, w: 620 });
+    } else if (ev.code === 'F11') {
+      // 测试：模拟全关卡 Perfect + 大乱斗全地图/全角色各赢一场
+      Progress.perfectStages = [true, true, true, true, true, true, true, true, true, true];
+      Progress.perfect = Math.max(Progress.perfect, 10);
+      var mp = (typeof Smash !== 'undefined' && Smash.MAPS) ? Smash.MAPS : [];
+      for (var mi = 0; mi < mp.length; mi++) Progress.smashWins.maps[mi] = true;
+      var rs = (typeof MULTI_ROSTER !== 'undefined' && MULTI_ROSTER) ? MULTI_ROSTER : [];
+      for (var ri = 0; ri < rs.length; ri++) Progress.smashWins.chars[rs[ri].key] = true;
+      var gotTitle = Progress.checkTitleSkin();
+      Progress.save();
+      Game.showBanner(gotTitle ? '测试存档：新主视觉已解锁' : '测试存档：条件已填满', 2.2, { y: 132, size: 30, w: 560 });
+    } else if (ev.code === 'F11') {
+      // 测试：模拟全关卡 Perfect + 大乱斗全地图/全角色各赢一场
+      Progress.perfectStages = [true, true, true, true, true, true, true, true, true, true];
+      Progress.perfect = Math.max(Progress.perfect, 10);
+      var mp = (typeof Smash !== 'undefined' && Smash.MAPS) ? Smash.MAPS : [];
+      for (var mi = 0; mi < mp.length; mi++) Progress.smashWins.maps[mi] = true;
+      var rs = (typeof MULTI_ROSTER !== 'undefined' && MULTI_ROSTER) ? MULTI_ROSTER : [];
+      for (var ri = 0; ri < rs.length; ri++) Progress.smashWins.chars[rs[ri].key] = true;
+      var gotTitle = Progress.checkTitleSkin();
+      Progress.save();
+      Game.showBanner(gotTitle ? '测试存档：新主视觉已解锁' : '测试存档：条件已填满', 2.2, { y: 132, size: 30, w: 560 });
     } else if (ev.code === 'F10') {
       Progress.perfect = 0;
       Progress.perfectStages = [false, false, false, false, false, false, false, false, false, false];
