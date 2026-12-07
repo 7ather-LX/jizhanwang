@@ -384,11 +384,29 @@ var UI = (function () {
   }
 
   /* ---------- 标题 ---------- */
-  function title(g, t, hasArt) {
+  function title(g, t, hasArt, special) {
     g.save();
     if (!hasArt) {
       g.fillStyle = 'rgba(6,12,14,.45)';
       g.fillRect(0, 0, G.W, G.H);
+    }
+
+    // 终极奖励版式：解锁主视觉里人物居中，标题让到左上角，别糊脸
+    if (special) {
+      var bx = 30, by = 22, bw = 382, bh = 126;
+      var gd = g.createLinearGradient(bx, by, bx + bw, by + bh);
+      gd.addColorStop(0, 'rgba(5,8,13,.90)');
+      gd.addColorStop(0.66, 'rgba(5,8,13,.55)');
+      gd.addColorStop(1, 'rgba(5,8,13,0)');
+      g.fillStyle = gd;
+      g.fillRect(bx, by, bw, bh);
+      txtOut(g, '基战王', bx + 22, by + 60, 56, '#f8e6c6', '#2a1208', 9, 'left');
+      txt(g, '抽 象 与 梗 的 超 级 串 联', bx + 24, by + 92, 13, 'rgba(247,199,142,.96)', 'left');
+      var sa = 0.55 + Math.sin(t * 4) * 0.22;
+      panel(g, G.W / 2 - 108, 466, 216, 44, 10, 'rgba(8,12,14,.86)', 'rgba(240,161,58,.5)', 2);
+      txtOut(g, '按 J 开 始', G.W / 2, 498, 26, 'rgba(255,240,210,' + sa.toFixed(2) + ')', 'rgba(0,0,0,.8)', 5, 'center');
+      g.restore();
+      return;
     }
 
     // 招牌横条
@@ -670,11 +688,12 @@ var UI = (function () {
   }
 
   /* ---------- 大乱斗结算卡  /* ---------- 大乱斗结算卡：再来一局 / 重新选择 / 返回大街 ---------- */
-  function smashEndCard(g, result, sel) {
+  function smashEndCard(g, result, sel, unlockedTitle) {
     g.save();
     g.fillStyle = 'rgba(8,10,20,.72)';
     g.fillRect(0, 0, G.W, G.H);
     txtOut(g, result || '对局结束', G.W / 2, 168, 52, '#ffe9c8', 'rgba(20,10,30,.9)', 9, 'center');
+    if (unlockedTitle) txt(g, '★ 新主视觉已解锁 · 回标题界面看看', G.W / 2, 205, 14, '#ffe08a', 'center');
     var opts = ['再来一局', '重新选择', '返回大街'];
     for (var i = 0; i < opts.length; i++) {
       var y = 236 + i * 62;

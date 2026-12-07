@@ -490,6 +490,8 @@ var Game = {
     var map = Smash.MAPS[mapIdx] || Smash.MAPS[0];
     this.smashMapIdx = mapIdx | 0;
     this.smashEndSel = 0;
+    this.smashRecorded = false;
+    this.titleSkinUnlocked = false;
     this.smash = true;
     this.smashMode = mode;
     this.aiSpecialFx = null;                 // 'duel' | 'four'
@@ -658,6 +660,21 @@ var Game = {
     // 胜负：P1 掉出 或 只剩一人
     if (!p.alive || alive.length <= 1) {
       var win = p.alive && alive.length === 1 && alive[0] === p;
+      // 记录「本地人类赢过哪张图 / 哪个角色」——终极标题解锁用
+      if (!this.smashRecorded) {
+        this.smashRecorded = true;
+        var hw = null;
+        if (alive.length === 1 && alive[0]) {
+          var cand = alive[0];
+          var humanSide = (cand === p) ||
+            ((this.smashMode === 'duel' || this.smashMode === 'four') && cand === this.enemies[0]);
+          if (humanSide) hw = cand;
+        }
+        if (hw) {
+          Progress.markSmashWin(this.smashMapIdx, hw.def.key);
+          if (Progress.checkTitleSkin()) this.titleSkinUnlocked = true;
+        }
+      }
       this.setPhase('smashEnd');
       this.smashResult = win ? '你赢了！'
         : (alive.length === 1 ? (alive[0].name + ' 获胜') : '被淘汰了');
@@ -2004,16 +2021,24 @@ var Game = {
     if (G.debug === 'feet') { this.drawFeetSheet(g); return; }
 
     if (this.scene === 'title') {
-      if (Sprites.drawFull(g, 'title_bg', 1)) {
-        // 顶部压暗给标题、底部压暗给提示
+      // 终极奖励：全关卡 Perfect + 大乱斗全地图/全角色各赢一场 → 换主视觉
+      var tUnlocked = (typeof Progress !== 'undefined' && Progress && Progress.titleSkin);
+      if (Sprites.drawFull(g, tUnlocked ? 'title_bg2' : 'title_bg', 1)) {
         var tg = g.createLinearGradient(0, 0, 0, G.H);
-        tg.addColorStop(0, 'rgba(6,12,14,.72)');
-        tg.addColorStop(0.45, 'rgba(6,12,14,.18)');
-        tg.addColorStop(0.75, 'rgba(6,12,14,.30)');
-        tg.addColorStop(1, 'rgba(6,12,14,.80)');
+        if (tUnlocked) {
+          tg.addColorStop(0, 'rgba(6,10,14,.46)');
+          tg.addColorStop(0.42, 'rgba(6,10,14,.06)');
+          tg.addColorStop(0.78, 'rgba(6,10,14,.26)');
+          tg.addColorStop(1, 'rgba(6,10,14,.66)');
+        } else {
+          tg.addColorStop(0, 'rgba(6,12,14,.72)');
+          tg.addColorStop(0.45, 'rgba(6,12,14,.18)');
+          tg.addColorStop(0.75, 'rgba(6,12,14,.30)');
+          tg.addColorStop(1, 'rgba(6,12,14,.80)');
+        }
         g.fillStyle = tg;
         g.fillRect(0, 0, G.W, G.H);
-        UI.title(g, G.t, true);
+        UI.title(g, G.t, true, tUnlocked);
       } else {
         Stage.draw(g, 820, null);
         Art.draw(g, LOOKS.jimi, {
@@ -2067,7 +2092,7 @@ var Game = {
       UI.smashHUD(g, this.player, this.enemies || []);
       UI.banner(g, this.banner);
       if (this.phase === 'smashEnd') {
-        UI.smashEndCard(g, this.smashResult, this.smashEndSel | 0);
+        UI.smashEndCard(g, this.smashResult, this.smashEndSel | 0, this.titleSkinUnlocked);
       }
       return;
     }
@@ -3002,6 +3027,11 @@ var Game = {
     refreshMultiRoster();
     Game.enterSmash(0, 'duel', SKIN_DEFS.jiniang, SKIN_DEFS.maodie_chan);
     G.hitstop = 9999;
+  }
+  if (G.debug === 'titleunlock') {
+    Progress.titleSkin = true;
+    Progress.save();
+    Game.scene = 'title';
   }
   if (G.debug === 'skin4') {
     Progress.skins.jiniang = true; Progress.skins.maodie_chan = true;
