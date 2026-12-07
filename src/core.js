@@ -243,6 +243,14 @@ var BGM = {
   tracks: {},
   cur: null,
   vol: 0.40,
+  // 响度补偿：原始素材偏小的曲子按 dB 差折算成线性增益，统一到约 -16 dB
+  GAIN: {
+    dingdongji: 1.62,     // -20.2 -> -16.0
+    nilao: 1.35,          // -18.6 -> -16.0
+    stone_ending: 1.50,   // -19.5 -> -16.0
+    battle: 1.45          // -19.2 -> -16.0
+  },
+  gainOf: function (k) { return (this.GAIN && this.GAIN[k]) || 1; },
   FADE_IN: 2.0,
   fadeT: 0,
   fadeDur: 0,
@@ -257,9 +265,9 @@ var BGM = {
     dingdongji: 'assets/bgm_dingdongji.mp3',    // 叮咚鸡剧情
     nilao: 'assets/bgm_nilao.mp3',              // 溺捞鼠剧情
     dagoujiao: 'assets/bgm_dagoujiao.mp3',      // 大狗嚼剧情
-    maodie: 'assets/bgm_maodie.mp3',            // 耄耋老师剧情
+    maodie: 'assets/bgm_maodie_v2.mp3',         // 耄耋老师剧情（新版）
     dayun_win: 'assets/bgm_dayun_win.mp3',      // 打赢大运后的胜利曲
-    yuren: 'assets/bgm_yuren.mp3',              // 鱼人众（第七关）剧情与战斗
+    yuren: 'assets/bgm_yuren_v2.mp3',           // 鱼人众（第七关）剧情与战斗（新版）
     gushen: 'assets/bgm_gushen.mp3',            // 古神（第八关）剧情与战斗
     flisa_story: 'assets/bgm_flisa_story.mp3',  // 送葬的弗利撒 剧情曲
     flisa_serious: 'assets/bgm_flisa_serious.mp3', // 弗利撒篇·基米变身觉醒曲（勿换）
@@ -302,7 +310,7 @@ var BGM = {
     if (!a) return;
     this.cur = key;
     this.fadeDur = 0;
-    try { a.volume = this.vol; a.currentTime = 0; a.play(); } catch (e) {}
+    try { a.volume = clamp(this.vol * this.gainOf(key), 0, 1); a.currentTime = 0; a.play(); } catch (e) {}
   },
   playFade: function (key, dur) {
     if (this.cur === key) return;
@@ -320,7 +328,7 @@ var BGM = {
     var k = clamp(this.fadeT / this.fadeDur, 0, 1);
     var e = k * k * (3 - 2 * k);
     var a = this.tracks[this.cur];
-    if (a) { try { a.volume = this.vol * e; } catch (er) {} }
+    if (a) { try { a.volume = clamp(this.vol * this.gainOf(this.cur) * e, 0, 1); } catch (er) {} }
     if (k >= 1) this.fadeDur = 0;
   },
   stop: function () {
