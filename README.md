@@ -2,6 +2,9 @@
 
 > 抽象与梗的超级串联
 
+**在线试玩** → https://7ather-lx.github.io/jizhanwang/
+**下载 exe** → [Releases](https://github.com/7ather-LX/jizhanwang/releases)
+
 一只奶牛猫的故事：**剧情十关** · **本地四人大乱斗** · **可解锁隐藏皮肤**。
 
 `v0.15.41` · 纯前端 Canvas 2D（无框架、无构建）· Electron 打包 · 终战为 Godot 3D
