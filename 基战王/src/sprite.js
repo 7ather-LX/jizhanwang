@@ -84,6 +84,7 @@ var Sprites = {
     scene_lick: 'assets/scene_lick.png',
     scene_hair: 'assets/scene_hair.png',
     title_bg: 'assets/title_bg.jpg',
+    title_bg2: 'assets/title_bg2.jpg',
     // 解锁皮肤
     jiniang: 'assets/skins/jiniang_idle.png',
     jiniang_atk: 'assets/skins/jiniang_attack.png',

@@ -11,6 +11,8 @@ var Progress = {
   perfect: 0,
   perfectStages: [false, false, false, false, false, false, false, false, false, false],
   skins: { jiniang: false, maodie_chan: false },
+  smashWins: { chars: {}, maps: {} },   // 大乱斗：赢过的角色 / 地图
+  titleSkin: false,                     // 终极奖励：标题界面换背景
   load: function () {
     try {
       var raw = window.localStorage.getItem(this.KEY);
@@ -27,6 +29,10 @@ var Progress = {
           for (var k = 0; k < this.perfectStages.length; k++) this.perfectStages[k] = !!ps[k];
           this.skins.jiniang = !!(data.skins && data.skins.jiniang);
           this.skins.maodie_chan = !!(data.skins && data.skins.maodie_chan);
+          this.titleSkin = !!data.titleSkin;
+          var sw = data.smashWins || {};
+          this.smashWins.chars = sw.chars || {};
+          this.smashWins.maps = sw.maps || {};
         }
       }
     } catch (e) {}
@@ -37,7 +43,9 @@ var Progress = {
         cleared: this.cleared,
         perfect: this.perfect,
         perfectStages: this.perfectStages,
-        skins: this.skins
+        skins: this.skins,
+        smashWins: this.smashWins,
+        titleSkin: this.titleSkin
       }));
     } catch (e) {}
   },
@@ -70,6 +78,38 @@ var Progress = {
     }
     return total;
   },
+
+  /* ---- 大乱斗全清：每张地图 + 每个可选角色都赢过 ---- */
+  markSmashWin: function (mapIdx, charKey) {
+    if (mapIdx != null) this.smashWins.maps[mapIdx] = true;
+    if (charKey) this.smashWins.chars[charKey] = true;
+    this.save();
+  },
+  allSmashCleared: function () {
+    var maps = (typeof Smash !== 'undefined' && Smash.MAPS) ? Smash.MAPS : [];
+    var roster = (typeof MULTI_ROSTER !== 'undefined' && MULTI_ROSTER) ? MULTI_ROSTER : [];
+    if (!maps.length || !roster.length) return false;
+    for (var i = 0; i < maps.length; i++) if (!this.smashWins.maps[i]) return false;
+    for (var j = 0; j < roster.length; j++) if (!this.smashWins.chars[roster[j].key]) return false;
+    return true;
+  },
+  smashProgress: function () {
+    var maps = (typeof Smash !== 'undefined' && Smash.MAPS) ? Smash.MAPS : [];
+    var roster = (typeof MULTI_ROSTER !== 'undefined' && MULTI_ROSTER) ? MULTI_ROSTER : [];
+    var m = 0, c = 0;
+    for (var i = 0; i < maps.length; i++) if (this.smashWins.maps[i]) m++;
+    for (var j = 0; j < roster.length; j++) if (this.smashWins.chars[roster[j].key]) c++;
+    return { mapDone: m, mapTotal: maps.length, charDone: c, charTotal: roster.length };
+  },
+  // 终极奖励：全关卡 Perfect + 大乱斗全地图全角色各赢一场
+  checkTitleSkin: function () {
+    if (this.titleSkin) return false;
+    if (!this.allPerfect() || !this.allSmashCleared()) return false;
+    this.titleSkin = true;
+    this.save();
+    return true;
+  },
+
   unlocked: function (i) { return i === 0 || this.cleared[i - 1]; },
   all: function () {
     for (var i = 0; i < this.cleared.length; i++) if (!this.cleared[i]) return false;
@@ -80,6 +120,8 @@ var Progress = {
     this.perfect = 0;
     this.perfectStages = [false, false, false, false, false, false, false, false, false, false];
     this.skins = { jiniang: false, maodie_chan: false };
+    this.smashWins = { chars: {}, maps: {} };
+    this.titleSkin = false;
     this.save();
   }
 };
