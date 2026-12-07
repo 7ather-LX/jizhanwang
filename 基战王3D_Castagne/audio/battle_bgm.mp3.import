@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/battle_bgm.mp3-af953623206038724aa2c930dd1417f6.mp3str"
+
+[deps]
+
+source_file="res://audio/battle_bgm.mp3"
+dest_files=[ "res://.import/battle_bgm.mp3-af953623206038724aa2c930dd1417f6.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>基战王</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #0a0d10;
+    overflow: hidden;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  }
+  #wrap {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+  }
+  canvas {
+    display: block;
+    background: #0a0d10;
+    box-shadow: 0 0 60px rgba(0,0,0,.8);
+    image-rendering: auto;
+  }
+  #hint {
+    position: fixed; left: 0; right: 0; bottom: 4px;
+    text-align: center; color: #5c6b70; font-size: 12px;
+    letter-spacing: .5px; pointer-events: none; user-select: none;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="960" height="540"></canvas>
+</div>
+<div id="hint">P1：A/D 移动（双击冲刺）· K 跳 · S 防御/急降 · J 普攻/重击（按住方向）· L 冲刺/空冲 · U 远程 · I 必杀 · S+K 大跳　|　决斗场 P2：←→ 移动 · ↓ 防御 · 小键盘 1 攻击 · 2 跳 · 3 冲刺 · 4 远程 · 5 必杀</div>
+
+<script src="src/core.js"></script>
+<script src="src/rig.js"></script>
+<script src="src/stage.js"></script>
+<script src="src/smash.js"></script>
+<script src="src/art.js"></script>
+<script src="src/sprite.js"></script>
+<script src="src/story.js"></script>
+<script src="src/stages.js"></script>
+<script src="src/map.js"></script>
+<script src="src/fight.js"></script>
+<script src="src/adapt.js"></script>
+<script src="src/netplay.js"></script>
+<script src="src/ui.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

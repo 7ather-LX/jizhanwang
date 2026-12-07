@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/swipe_light.mp3-95c2460735480909abd0fa1691e734d2.mp3str"
+
+[deps]
+
+source_file="res://audio/swipe_light.mp3"
+dest_files=[ "res://.import/swipe_light.mp3-95c2460735480909abd0fa1691e734d2.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

@@ -1,0 +1,24 @@
+# 构建产物
+基战王/pack/dist/
+基战王/pack/node_modules/
+基战王/pack/app/
+基战王/pack/3d/
+node_modules/
+
+# 本地工具链与中间产物
+_ref/
+*.zip
+
+# Godot 引擎二进制（不是项目源码）
+基战王3D_Castagne/godot/
+
+# 工作区数据
+.workbuddy/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 日志
+*.log

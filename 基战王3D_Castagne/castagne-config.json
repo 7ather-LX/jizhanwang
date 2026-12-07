@@ -1,0 +1,239 @@
+{
+  "GameTitle": "基战王 3D",
+  "GameVersion": "0.4.1",
+  "Modules": "coreset, physics, graphics25d, flow, user",
+  "Skeletons": "",
+  "CharacterPaths": "res://fighters/OriginalFighter.casp",
+  "StagePaths": "res://stages/OriginalStage.tscn",
+  "AmountOfPlayers": 2,
+  "CharactersPerPlayer": 1,
+  "StartingDistance": 30000,
+  "ArenaSize": 180000,
+  "ArenaMaxPlayerDistance": 90000,
+  "PositionScale": 100,
+  "BID-Custom-Global": "",
+  "BID-Custom-Player": "",
+  "BID-Custom-Entity": "",
+  "CameraOffsetYClose": 22000,
+  "CameraOffsetZClose": 100000,
+  "CameraOffsetYFar": 26000,
+  "CameraOffsetZFar": 120000,
+  "CameraFOVClose": 7000,
+  "CameraFOVFar": 7500,
+  "InputLayout": [
+    {
+      "Name": "Movement",
+      "Type": 3,
+      "KeyboardInputs": [
+        [
+          [
+            65,
+            81,
+            16777231
+          ],
+          [
+            16777231
+          ]
+        ],
+        [
+          [
+            68,
+            82
+          ],
+          [
+            16777233
+          ]
+        ],
+        [
+          [
+            83,
+            16777234
+          ],
+          [
+            16777234
+          ]
+        ],
+        [
+          [
+            90,
+            75,
+            32,
+            16777232
+          ],
+          [
+            16777232
+          ]
+        ]
+      ],
+      "GameInputNames": [
+        "Left",
+        "Right",
+        "Down",
+        "Up",
+        "Back",
+        "Forward",
+        "Portside",
+        "Starboard",
+        "NeutralH",
+        "NeutralV"
+      ]
+    },
+    {
+      "Name": "L",
+      "Type": 1,
+      "KeyboardInputs": [
+        [
+          [
+            74
+          ],
+          [
+            85
+          ]
+        ]
+      ]
+    },
+    {
+      "Name": "M",
+      "Type": 1,
+      "KeyboardInputs": [
+        [
+          [
+            84
+          ],
+          [
+            84
+          ]
+        ]
+      ]
+    },
+    {
+      "Name": "H",
+      "Type": 1,
+      "KeyboardInputs": [
+        [
+          [
+            73
+          ],
+          [
+            79
+          ]
+        ]
+      ]
+    },
+    {
+      "Name": "S",
+      "Type": 1,
+      "KeyboardInputs": [
+        [
+          [
+            85
+          ],
+          [
+            80
+          ]
+        ]
+      ]
+    },
+    {
+      "Name": "E",
+      "Type": 1,
+      "KeyboardInputs": [
+        [
+          [
+            76
+          ],
+          [
+            89
+          ]
+        ]
+      ]
+    },
+    {
+      "Name": "Throw",
+      "Type": 4,
+      "KeyboardInputs": [
+        [
+          [
+            16777237
+          ],
+          []
+        ]
+      ],
+      "Combination": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "Name": "Jump",
+      "Type": 5,
+      "KeyboardInputs": [
+        []
+      ],
+      "Combination": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "Name": "Tech",
+      "Type": 5,
+      "KeyboardInputs": [
+        []
+      ],
+      "Combination": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "Name": "Pause",
+      "Type": 1,
+      "KeyboardInputs": [
+        [
+          [
+            16777221,
+            16777217
+          ],
+          [
+            16777221,
+            16777217
+          ]
+        ]
+      ]
+    },
+    {
+      "Name": "Reset",
+      "Type": 1,
+      "KeyboardInputs": [
+        [
+          [
+            16777220
+          ],
+          [
+            16777220
+          ]
+        ]
+      ]
+    }
+  ],
+  "NumberOfKeyboardLayouts": 2
+}

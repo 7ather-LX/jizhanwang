@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/swipe_heavy.mp3-28d119395e2e7ecf9c98887d0bed5ec4.mp3str"
+
+[deps]
+
+source_file="res://audio/swipe_heavy.mp3"
+dest_files=[ "res://.import/swipe_heavy.mp3-28d119395e2e7ecf9c98887d0bed5ec4.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

@@ -1,0 +1,310 @@
+:Character:
+# 3D 原型角色：原创程序化模型 + 原创招式配置。
+Name: Original Fighter
+EditorName: Original Fighter (3D Prototype)
+Skeleton: base
+
+:Specs-Graphics:
+def GRAPHICS_UseModel bool() = 1
+def GRAPHICS_UseSprites bool() = 0
+def GRAPHICS_ModelPath str() = res://models/OriginalFighter.tscn
+def GRAPHICS_ModelPath_AnimPlayer str() = AnimationPlayer
+def GRAPHICS_Scale int() = 1200
+
+:Specs-Anims:
+def ANIMS_UseStandardAnims bool() = 1
+def ANIM_Movement_Basic_Stand str() = idle
+def ANIM_Movement_Basic_WalkF str() = walk
+def ANIM_Movement_Basic_WalkB str() = walk
+def ANIM_Movement_Basic_Crouching str() = idle
+def ANIM_Movement_Basic_CrawlF str() = walk
+def ANIM_Movement_Basic_CrawlB str() = walk
+def ANIM_Movement_Basic_Turnaround str() = idle
+def ANIM_Movement_Basic_TurnaroundCrouch str() = idle
+def ANIM_Movement_Basic_TurnaroundAirborne str() = idle
+def ANIM_Movement_Basic_StandToCrouch str() = idle
+def ANIM_Movement_Basic_CrouchToStand str() = idle
+def ANIM_Movement_Basic_Landing str() = idle
+def ANIM_Movement_Basic_Jumpsquat str() = jump
+def ANIM_Movement_Basic_AirIdle str() = jump
+def ANIM_Movement_Basic_JumpN str() = jump
+def ANIM_Movement_Basic_JumpF str() = jump
+def ANIM_Movement_Basic_JumpB str() = jump
+def ANIM_Movement_Dashes_RunStart str() = dash
+def ANIM_Movement_Dashes_Run str() = dash
+def ANIM_Movement_Dashes_RunStop str() = dash
+def ANIM_Movement_Dashes_TurnaroundRun str() = dash
+def ANIM_Movement_Dashes_StepDash str() = dash
+def ANIM_Movement_Dashes_Backdash str() = dash
+def ANIM_Movement_Dashes_HighjumpN str() = jump
+def ANIM_Movement_Dashes_HighjumpF str() = jump
+def ANIM_Movement_Dashes_HighjumpB str() = jump
+def ANIM_Movement_Dashes_AirjumpN str() = jump
+def ANIM_Movement_Dashes_AirjumpF str() = jump
+def ANIM_Movement_Dashes_AirjumpB str() = jump
+def ANIM_Movement_Dashes_AirdashF str() = dash
+def ANIM_Movement_Dashes_AirdashB str() = dash
+def ANIM_Reacts_Hitstun_Standing str() = hit
+def ANIM_Reacts_Hitstun_Crouching str() = hit
+def ANIM_Reacts_Hitstun_Airborne str() = hit
+def ANIM_Reacts_Knockdown str() = hit
+def ANIM_Reacts_Blockstun_Standing str() = guard
+def ANIM_Reacts_Blockstun_Crouching str() = guard
+def ANIM_Reacts_Blockstun_Airborne str() = guard
+def ANIM_Reacts_Throw_Ground_Held str() = attack
+def ANIM_Reacts_Throw_Ground_Holding str() = attack
+def ANIM_Reacts_Throw_Ground_Teched str() = hit
+def ANIM_Reacts_Throw_Ground_Teching str() = hit
+def ANIM_Reacts_Throw_Air_Held str() = attack
+def ANIM_Reacts_Throw_Air_Holding str() = attack
+def ANIM_Reacts_Throw_Air_Teched str() = hit
+def ANIM_Reacts_Throw_Air_Teching str() = hit
+def ANIM_Reacts_Tech_Grounded_Neutral str() = hit
+def ANIM_Reacts_Tech_Grounded_Forward str() = hit
+def ANIM_Reacts_Tech_Grounded_Backward str() = hit
+def ANIM_Reacts_Tech_Grounded_Up str() = hit
+def ANIM_Reacts_Tech_Airborne_Neutral str() = hit
+def ANIM_Reacts_Tech_Airborne_Forward str() = hit
+def ANIM_Reacts_Tech_Airborne_Backward str() = hit
+def ANIM_Reacts_Tech_Airborne_Up str() = hit
+def ANIM_Reacts_Tech_Airborne_Down str() = hit
+def ANIM_Reacts_Tech_Knockdown_Neutral str() = hit
+def ANIM_Reacts_Tech_Knockdown_Forward str() = hit
+def ANIM_Reacts_Tech_Knockdown_Backward str() = hit
+def ANIM_Reacts_Tech_Knockdown_Up str() = hit
+def ANIM_Emote_Intro str() = idle
+def ANIM_Emote_Win str() = win
+def ANIM_Emote_Dead str() = hit
+def ANIM_Emote_Timeout str() = idle
+def ANIM_Movement_Basic_Stand_Loop int() = 60
+def ANIM_Movement_Basic_WalkF_Loop int() = 30
+def ANIM_Movement_Basic_WalkB_Loop int() = 30
+def ANIM_Movement_Basic_Crouching_Loop int() = 60
+def ANIM_Movement_Basic_CrawlF_Loop int() = 30
+def ANIM_Movement_Basic_CrawlB_Loop int() = 30
+def ANIM_Movement_Dashes_Run_Loop int() = 20
+
+:Specs-PhysicsMovement:
+# 龙珠式手感：高速走位、短前摇、多段跳/空冲
+def MOVE_Gravity int() = -210
+def MOVE_Friction_Ground int() = 70
+def MOVE_Friction_Air int() = 1
+def MOVE_Walk_SpeedF int() = 2300
+def MOVE_Walk_SpeedB int() = -1800
+def MOVE_Jump_JumpsquatTime int() = 3
+def MOVE_Jump_JumpN_InitialMomentumY int() = 5200
+def MOVE_Jump_JumpF_InitialMomentumX int() = 2300
+def MOVE_Jump_JumpF_InitialMomentumY int() = 5200
+def MOVE_Jump_JumpB_InitialMomentumX int() = -2300
+def MOVE_Jump_JumpB_InitialMomentumY int() = 5200
+def MOVE_AirActionsMax int() = 2
+def MOVE_Dashes_CanAirjump bool() = 1
+def MOVE_Airjump_AirjumpN_InitialMomentumY int() = 4600
+def MOVE_Dashes_CanStepDash bool() = 1
+def MOVE_StepDash_Time int() = 12
+def MOVE_StepDash_Speed int() = 5200
+def MOVE_Dashes_CanBackdash bool() = 1
+def MOVE_Backdash_Time int() = 14
+def MOVE_Backdash_Speed int() = -4200
+def MOVE_Dashes_CanAirdashF bool() = 1
+def MOVE_Airdash_AirdashF_SpeedX int() = 4300
+def MOVE_Airdash_AirdashF_Time int() = 14
+def MOVE_Dashes_DoubleTapTime int() = 10
+
+:Specs-PhysicsSystem:
+def PHYSICS_StandardHurtbox_Width int() = 8500
+def PHYSICS_StandardHurtbox_Top int() = 19500
+def PHYSICS_StandardColbox_Width int() = 6000
+def PHYSICS_StandardColbox_Top int() = 18000
+def MOVE_Hitstun_Friction_Ground int() = 35
+def MOVE_Hitstun_Friction_Air int() = 0
+def MOVE_Hitstun_Gravity int() = -170
+def PHYSICS_FaceTargetAutomatically bool() = 1
+
+def FLOW_NbRoundsToWin int() = 1
+def FLOW_TimerUnits int() = 300
+
+:Specs-AttacksMechanics:
+def ATTACK_HoldBackToBlock bool() = 1
+def ATTACK_CanBlockInAir bool() = 0
+
+:Variables:
+var Meter int() = 100
+var MeterMax int() = 100
+var Transformed int() = 0
+var AI_DistX int() = 0
+var AI_DistY int() = 0
+
+:Custom-CommonAfter:
+CallParent()
+VTransformed:
+    FlagNext(Transformed)
+endif
+
+:Custom-NeutralStateCommon:
+CallParent()
+InputTransition(5E)
+
+:5L:
+AttackRegister(Light)
+AttackDamage(500)
+AttackDuration(22)
+AttackMomentum(1400, 0, 1100, 800)
+VTransformed:
+    AttackDamage(700)
+endif
+Anim(attack)
+F5-7:
+    Hitbox(0, 14000, 7000, 18000)
+endif
+
+:5M:
+AttackRegister(Medium)
+AttackDamage(900)
+AttackDuration(30)
+AttackMomentum(1700, 0, 1400, 1100)
+AttackFrameAdvantage(1, -4)
+VTransformed:
+    AttackDamage(1200)
+endif
+Anim(heavy)
+F7-10:
+    Move(900)
+    Hitbox(0, 17500, 5000, 17000)
+endif
+
+:5H:
+# I 键：饿虎扑食式突进必杀，对应 2D 的 I
+AttackRegister(Special)
+AttackDamage(2200)
+AttackDuration(38)
+AttackMomentum(2600, 0, 1600, 1200)
+AttackFrameAdvantage(-6, -12)
+Anim(heavy)
+F10-18:
+    Move(1500)
+    Hitbox(0, 19500, 5200, 19500)
+endif
+
+:2H:
+AttackRegister(Heavy)
+AttackDamage(1100)
+AttackDuration(34)
+AttackMomentum(900, 0, 500, 2400)
+Anim(heavy)
+F8-12:
+    Hitbox(-2000, 15500, 8000, 24500)
+endif
+
+:5S:
+AttackRegister(Special)
+AttackDuration(36)
+Anim(ki)
+F1:
+    VMeter<25:
+        Transition(Stand)
+    else
+        Sub(Meter, 25)
+    endif
+endif
+F15:
+    CreateEntity(KiBlast)
+    SetTargetPosition(6000, 10000)
+endif
+
+:5E:
+# L 键：地面 step dash / 空中前冲，和 2D 的 L 冲刺对应
+LAirborne:
+    Call(AirdashF)
+else
+    Call(StepDash)
+endif
+
+:Attack-BlockingLogic:
+CallParent()
+IDown:
+    Flag(Blocking)
+endif
+
+:AttackReactEvents-Attacker:
+CallParent()
+EOnAttackHit:
+    Add(Meter, 8)
+    Min(Meter, MeterMax)
+endif
+EOnAttackBlocked:
+    Add(Meter, 4)
+    Min(Meter, MeterMax)
+endif
+
+:AttackReactEvents-Defender:
+CallParent()
+EOnGetHit:
+    Add(Meter, 6)
+    Min(Meter, MeterMax)
+endif
+
+:AI-Neutral-WalkAround:
+PAI:
+    TargetRecall()
+    TargetGetRelativePosition(AI_DistX, AI_DistY)
+    VAI_DistX>15000:
+        V_FacingHPhysics>0:
+            InputPress(Right)
+        else
+            InputPress(Left)
+        endif
+    else
+        VAI_DistX<7000:
+            V_FacingHPhysics>0:
+                InputPress(Left)
+            else
+                InputPress(Right)
+            endif
+        else
+            F20%30:
+                InputTransitionManual(5L)
+            endif
+            F45%90:
+                InputTransitionManual(5S)
+            endif
+            F75%120:
+                InputTransitionManual(5H)
+            endif
+    endif
+endif
+endif
+
+:KiBlast---Subentity:
+Skeleton: Projectile
+
+:KiBlast---Specs-Graphics:
+def GRAPHICS_UseModel bool() = 1
+def GRAPHICS_UseSprites bool() = 0
+def GRAPHICS_ModelPath str() = res://models/KiBlast.tscn
+def GRAPHICS_ModelPath_AnimPlayer str() = AnimationPlayer
+def GRAPHICS_Scale int() = 1200
+
+:KiBlast---Specs-Subentity:
+def SUBENTITY_Move_X int() = 5200
+def SUBENTITY_Move_Y int() = 0
+def SUBENTITY_TimeToLive int() = 100
+def SUBENTITY_DestroyOnGroundCollision bool() = 0
+def SUBENTITY_DestroyOnWallCollision bool() = 1
+def SUBENTITY_Attack_Damage int() = 900
+def SUBENTITY_Attack_Hitstun int() = 32
+def SUBENTITY_Attack_Blockstun int() = 22
+def SUBENTITY_DestroyOnHit bool() = 1
+def SUBENTITY_DestroyOnBlock bool() = 1
+def SUBENTITY_Hitbox_Use bool() = 1
+def SUBENTITY_Hitbox_Back int() = -3500
+def SUBENTITY_Hitbox_Front int() = 3500
+def SUBENTITY_Hitbox_Bottom int() = -3500
+def SUBENTITY_Hitbox_Top int() = 3500
+def SUBENTITY_Hurtbox_Use bool() = 0
+def SUBENTITY_Anim_Use bool() = 1
+def SUBENTITY_Anim_Name str() = spin
+
+:KiBlast---Action:
+CallParent()
+Flag(IgnoreGravity)

@@ -1,0 +1,631 @@
+[gd_scene load_steps=55 format=2]
+
+[sub_resource type="SpatialMaterial" id=1]
+albedo_color = Color( 0.34, 0.36, 0.41, 1 )
+
+[sub_resource type="CylinderMesh" id=2]
+top_radius = 0.58
+bottom_radius = 1.06
+height = 1.9
+radial_segments = 9
+
+[sub_resource type="CylinderMesh" id=3]
+top_radius = 0.12
+bottom_radius = 0.62
+height = 0.48
+radial_segments = 7
+
+[sub_resource type="SpatialMaterial" id=4]
+albedo_color = Color( 0.52, 0.54, 0.59, 1 )
+
+[sub_resource type="CylinderMesh" id=5]
+top_radius = 0.245
+bottom_radius = 0.245
+height = 0.055
+radial_segments = 6
+
+[sub_resource type="SpatialMaterial" id=6]
+albedo_color = Color( 0.055, 0.06, 0.08, 1 )
+
+[sub_resource type="CylinderMesh" id=7]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.062
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=8]
+top_radius = 0.295
+bottom_radius = 0.295
+height = 0.055
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=9]
+top_radius = 0.25
+bottom_radius = 0.25
+height = 0.062
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=10]
+top_radius = 0.235
+bottom_radius = 0.235
+height = 0.055
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=11]
+top_radius = 0.19
+bottom_radius = 0.19
+height = 0.062
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=12]
+top_radius = 0.265
+bottom_radius = 0.265
+height = 0.055
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=13]
+top_radius = 0.22
+bottom_radius = 0.22
+height = 0.062
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=14]
+top_radius = 0.315
+bottom_radius = 0.315
+height = 0.055
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=15]
+top_radius = 0.27
+bottom_radius = 0.27
+height = 0.062
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=16]
+top_radius = 0.255
+bottom_radius = 0.255
+height = 0.055
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=17]
+top_radius = 0.21
+bottom_radius = 0.21
+height = 0.062
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=18]
+top_radius = 0.225
+bottom_radius = 0.225
+height = 0.055
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=19]
+top_radius = 0.18
+bottom_radius = 0.18
+height = 0.062
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=20]
+top_radius = 0.235
+bottom_radius = 0.235
+height = 0.055
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=21]
+top_radius = 0.19
+bottom_radius = 0.19
+height = 0.062
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=22]
+top_radius = 0.295
+bottom_radius = 0.295
+height = 0.055
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=23]
+top_radius = 0.25
+bottom_radius = 0.25
+height = 0.062
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=24]
+top_radius = 0.225
+bottom_radius = 0.225
+height = 0.055
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=25]
+top_radius = 0.18
+bottom_radius = 0.18
+height = 0.062
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=26]
+top_radius = 0.255
+bottom_radius = 0.255
+height = 0.055
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=27]
+top_radius = 0.21
+bottom_radius = 0.21
+height = 0.062
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=28]
+top_radius = 0.315
+bottom_radius = 0.315
+height = 0.055
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=29]
+top_radius = 0.27
+bottom_radius = 0.27
+height = 0.062
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=30]
+top_radius = 0.245
+bottom_radius = 0.245
+height = 0.055
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=31]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.062
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=32]
+top_radius = 0.215
+bottom_radius = 0.215
+height = 0.055
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=33]
+top_radius = 0.17
+bottom_radius = 0.17
+height = 0.062
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=34]
+top_radius = 0.34
+bottom_radius = 0.34
+height = 0.06
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id=35]
+top_radius = 0.29
+bottom_radius = 0.29
+height = 0.07
+radial_segments = 6
+
+[sub_resource type="SpatialMaterial" id=36]
+flags_unshaded = true
+albedo_color = Color( 0.62, 0.3, 1, 1 )
+
+[sub_resource type="CubeMesh" id=37]
+size = Vector3( 0.2, 0.075, 0.08 )
+
+[sub_resource type="CubeMesh" id=38]
+size = Vector3( 0.2, 0.075, 0.08 )
+
+[sub_resource type="CubeMesh" id=39]
+size = Vector3( 0.16, 0.13, 0.18 )
+
+[sub_resource type="CubeMesh" id=40]
+size = Vector3( 0.16, 0.13, 0.18 )
+
+[sub_resource type="CubeMesh" id=41]
+size = Vector3( 0.16, 0.13, 0.18 )
+
+[sub_resource type="CubeMesh" id=42]
+size = Vector3( 0.16, 0.13, 0.18 )
+
+[sub_resource type="CubeMesh" id=43]
+size = Vector3( 0.16, 0.13, 0.18 )
+
+[sub_resource type="Animation" id=44]
+length = 0.4
+tracks/0/type = "value"
+tracks/0/path = NodePath("Rig:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.12, 0.4 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( 0, 0, 0 ), Vector3( 0, 0, -14 ), Vector3( 0, 0, 0 ) ]
+}
+
+[sub_resource type="Animation" id=45]
+length = 0.3
+tracks/0/type = "value"
+tracks/0/path = NodePath("Rig:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.3 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector3( 0, -14, 0 ), Vector3( 0, -14, 0 ) ]
+}
+
+[sub_resource type="Animation" id=46]
+length = 0.6
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath("Rig:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.6 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector3( 0.96, 0.96, 0.96 ), Vector3( 0.96, 0.96, 0.96 ) ]
+}
+
+[sub_resource type="Animation" id=47]
+length = 0.7
+tracks/0/type = "value"
+tracks/0/path = NodePath("Rig:translation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.25, 0.7 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( 0, 0, 0 ), Vector3( 0, 0.22, 0 ), Vector3( 0, 0, 0 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Rig:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.25, 0.7 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( 0, 0, 0 ), Vector3( 0, 0, 10 ), Vector3( 0, 0, 0 ) ]
+}
+
+[sub_resource type="Animation" id=48]
+length = 0.3
+tracks/0/type = "value"
+tracks/0/path = NodePath("Rig:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.08, 0.3 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( 0, 0, 0 ), Vector3( 0, 0, 12 ), Vector3( 0, 0, 0 ) ]
+}
+
+[sub_resource type="Animation" id=49]
+length = 1.4
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath("Rig:translation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.7, 1.4 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( 0, 0, 0 ), Vector3( 0, 0.08, 0 ), Vector3( 0, 0, 0 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Rig:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.7, 1.4 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( 0, 0, 0 ), Vector3( 0, 3, 1 ), Vector3( 0, 0, 0 ) ]
+}
+
+[sub_resource type="Animation" id=50]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/path = NodePath("Rig:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.3, 0.6 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( 0, 0, 0 ), Vector3( 0, 0, -8 ), Vector3( 0, 0, 0 ) ]
+}
+
+[sub_resource type="Animation" id=51]
+length = 0.8
+tracks/0/type = "value"
+tracks/0/path = NodePath("Rig:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.4, 0.8 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( 1, 1, 1 ), Vector3( 1.08, 1.08, 1.08 ), Vector3( 1, 1, 1 ) ]
+}
+
+[sub_resource type="Animation" id=52]
+tracks/0/type = "value"
+tracks/0/path = NodePath("Rig:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.5, 1 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( 1, 1, 1 ), Vector3( 1.18, 1.18, 1.18 ), Vector3( 1.08, 1.08, 1.08 ) ]
+}
+
+[sub_resource type="Animation" id=53]
+length = 0.6
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath("Rig:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.3, 0.6 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( 0, -3, 0 ), Vector3( 0, 3, 0 ), Vector3( 0, -3, 0 ) ]
+}
+
+[sub_resource type="Animation" id=54]
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath("Rig:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector3( 0, -4, 0 ), Vector3( 0, 4, 0 ) ]
+}
+
+[node name="Jiangjieshi" type="Spatial"]
+
+[node name="Rig" type="Spatial" parent="."]
+
+[node name="RockBody" type="MeshInstance" parent="Rig"]
+transform = Transform( 0.984808, 0, 0.15281, 0, 1, 0, -0.173648, 0, 0.866631, 0, 0.95, 0 )
+material_override = SubResource( 1 )
+mesh = SubResource( 2 )
+
+[node name="RockCap" type="MeshInstance" parent="Rig"]
+transform = Transform( 0.941801, 0.132361, 0.309017, -0.139173, 0.990268, 0, -0.30601, -0.0430069, 0.951057, -0.08, 2.02, 0.03 )
+material_override = SubResource( 1 )
+mesh = SubResource( 3 )
+
+[node name="HoleRim0" type="MeshInstance" parent="Rig"]
+transform = Transform( -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.93, 1.38, -0.42 )
+material_override = SubResource( 4 )
+mesh = SubResource( 5 )
+
+[node name="Hole0" type="MeshInstance" parent="Rig"]
+transform = Transform( -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.965, 1.38, -0.42 )
+material_override = SubResource( 6 )
+mesh = SubResource( 7 )
+
+[node name="HoleRim1" type="MeshInstance" parent="Rig"]
+transform = Transform( -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 1.04, 1.05, -0.05 )
+material_override = SubResource( 4 )
+mesh = SubResource( 8 )
+
+[node name="Hole1" type="MeshInstance" parent="Rig"]
+transform = Transform( -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 1.075, 1.05, -0.05 )
+material_override = SubResource( 6 )
+mesh = SubResource( 9 )
+
+[node name="HoleRim2" type="MeshInstance" parent="Rig"]
+transform = Transform( -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.98, 1.4, 0.34 )
+material_override = SubResource( 4 )
+mesh = SubResource( 10 )
+
+[node name="Hole2" type="MeshInstance" parent="Rig"]
+transform = Transform( -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 1.015, 1.4, 0.34 )
+material_override = SubResource( 6 )
+mesh = SubResource( 11 )
+
+[node name="HoleRim3" type="MeshInstance" parent="Rig"]
+transform = Transform( -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.94, 0.72, -0.48 )
+material_override = SubResource( 4 )
+mesh = SubResource( 12 )
+
+[node name="Hole3" type="MeshInstance" parent="Rig"]
+transform = Transform( -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.975, 0.72, -0.48 )
+material_override = SubResource( 6 )
+mesh = SubResource( 13 )
+
+[node name="HoleRim4" type="MeshInstance" parent="Rig"]
+transform = Transform( -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 1.05, 0.7, -0.02 )
+material_override = SubResource( 4 )
+mesh = SubResource( 14 )
+
+[node name="Hole4" type="MeshInstance" parent="Rig"]
+transform = Transform( -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 1.085, 0.7, -0.02 )
+material_override = SubResource( 6 )
+mesh = SubResource( 15 )
+
+[node name="HoleRim5" type="MeshInstance" parent="Rig"]
+transform = Transform( -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.96, 0.74, 0.43 )
+material_override = SubResource( 4 )
+mesh = SubResource( 16 )
+
+[node name="Hole5" type="MeshInstance" parent="Rig"]
+transform = Transform( -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.995, 0.74, 0.43 )
+material_override = SubResource( 6 )
+mesh = SubResource( 17 )
+
+[node name="HoleRim6" type="MeshInstance" parent="Rig"]
+transform = Transform( -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.72, 1.08, 0.72 )
+material_override = SubResource( 4 )
+mesh = SubResource( 18 )
+
+[node name="Hole6" type="MeshInstance" parent="Rig"]
+transform = Transform( -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.755, 1.08, 0.72 )
+material_override = SubResource( 6 )
+mesh = SubResource( 19 )
+
+[node name="FrontRim0" type="MeshInstance" parent="Rig"]
+transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -0.42, 1.4, 0.93 )
+material_override = SubResource( 4 )
+mesh = SubResource( 20 )
+
+[node name="FrontHole0" type="MeshInstance" parent="Rig"]
+transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -0.42, 1.4, 0.965 )
+material_override = SubResource( 6 )
+mesh = SubResource( 21 )
+
+[node name="FrontRim1" type="MeshInstance" parent="Rig"]
+transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -0.02, 1.07, 1.02 )
+material_override = SubResource( 4 )
+mesh = SubResource( 22 )
+
+[node name="FrontHole1" type="MeshInstance" parent="Rig"]
+transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -0.02, 1.07, 1.055 )
+material_override = SubResource( 6 )
+mesh = SubResource( 23 )
+
+[node name="FrontRim2" type="MeshInstance" parent="Rig"]
+transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.4, 1.42, 0.95 )
+material_override = SubResource( 4 )
+mesh = SubResource( 24 )
+
+[node name="FrontHole2" type="MeshInstance" parent="Rig"]
+transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.4, 1.42, 0.985 )
+material_override = SubResource( 6 )
+mesh = SubResource( 25 )
+
+[node name="FrontRim3" type="MeshInstance" parent="Rig"]
+transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -0.5, 0.74, 0.92 )
+material_override = SubResource( 4 )
+mesh = SubResource( 26 )
+
+[node name="FrontHole3" type="MeshInstance" parent="Rig"]
+transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -0.5, 0.74, 0.955 )
+material_override = SubResource( 6 )
+mesh = SubResource( 27 )
+
+[node name="FrontRim4" type="MeshInstance" parent="Rig"]
+transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0.7, 1.03 )
+material_override = SubResource( 4 )
+mesh = SubResource( 28 )
+
+[node name="FrontHole4" type="MeshInstance" parent="Rig"]
+transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0.7, 1.065 )
+material_override = SubResource( 6 )
+mesh = SubResource( 29 )
+
+[node name="FrontRim5" type="MeshInstance" parent="Rig"]
+transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.45, 0.76, 0.94 )
+material_override = SubResource( 4 )
+mesh = SubResource( 30 )
+
+[node name="FrontHole5" type="MeshInstance" parent="Rig"]
+transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.45, 0.76, 0.975 )
+material_override = SubResource( 6 )
+mesh = SubResource( 31 )
+
+[node name="FrontRim6" type="MeshInstance" parent="Rig"]
+transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.68, 1.08, 0.72 )
+material_override = SubResource( 4 )
+mesh = SubResource( 32 )
+
+[node name="FrontHole6" type="MeshInstance" parent="Rig"]
+transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.68, 1.08, 0.755 )
+material_override = SubResource( 6 )
+mesh = SubResource( 33 )
+
+[node name="SideRim" type="MeshInstance" parent="Rig"]
+transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -0.18, 0.92, -0.98 )
+material_override = SubResource( 4 )
+mesh = SubResource( 34 )
+
+[node name="SideHole" type="MeshInstance" parent="Rig"]
+transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -0.18, 0.92, -1.02 )
+material_override = SubResource( 6 )
+mesh = SubResource( 35 )
+
+[node name="Eye-1" type="MeshInstance" parent="Rig"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 1.62, 0.96 )
+material_override = SubResource( 36 )
+mesh = SubResource( 37 )
+
+[node name="Eye1" type="MeshInstance" parent="Rig"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 1.62, 0.96 )
+material_override = SubResource( 36 )
+mesh = SubResource( 38 )
+
+[node name="Chip0" type="MeshInstance" parent="Rig"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.55, 0 )
+material_override = SubResource( 1 )
+mesh = SubResource( 39 )
+
+[node name="Chip1" type="MeshInstance" parent="Rig"]
+transform = Transform( 0.79668, 0.024486, 0.603905, 0.26913, 0.880283, -0.390731, -0.541175, 0.473816, 0.694714, 0.417173, 0.8, 1.28393 )
+material_override = SubResource( 1 )
+mesh = SubResource( 40 )
+
+[node name="Chip2" type="MeshInstance" parent="Rig"]
+transform = Transform( 0.513715, 0.512731, 0.687898, 0.388448, 0.575898, -0.71934, -0.764987, 0.636748, 0.0966778, -1.09217, 1.05, 0.79351 )
+material_override = SubResource( 1 )
+mesh = SubResource( 41 )
+
+[node name="Chip3" type="MeshInstance" parent="Rig"]
+transform = Transform( 0.265727, 0.916001, 0.300553, 0.278504, 0.225528, -0.93358, -0.922943, 0.331783, -0.195181, -1.09217, 1.3, -0.79351 )
+material_override = SubResource( 1 )
+mesh = SubResource( 42 )
+
+[node name="Chip4" type="MeshInstance" parent="Rig"]
+transform = Transform( -0.104684, 0.994459, -0.0096196, -0.0323582, -0.0130736, -0.999391, -0.993979, -0.104309, 0.0335475, 0.417173, 1.55, -1.28393 )
+material_override = SubResource( 1 )
+mesh = SubResource( 43 )
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+playback_process_mode = 2
+anims/attack = SubResource( 44 )
+anims/dash = SubResource( 45 )
+anims/guard = SubResource( 46 )
+anims/heavy = SubResource( 47 )
+anims/hit = SubResource( 48 )
+anims/idle = SubResource( 49 )
+anims/jump = SubResource( 50 )
+anims/ki = SubResource( 51 )
+anims/transform = SubResource( 52 )
+anims/walk = SubResource( 53 )
+anims/win = SubResource( 54 )

@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/special_impact.mp3-35667bb9398b63c37b3f719ed78a3a54.mp3str"
+
+[deps]
+
+source_file="res://audio/special_impact.mp3"
+dest_files=[ "res://.import/special_impact.mp3-35667bb9398b63c37b3f719ed78a3a54.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0
