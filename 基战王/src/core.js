@@ -358,7 +358,12 @@ var VO = {
     dayun: 'assets/voice/dayun.mp3',   // 大运：登场 / 碾压
     wailong_laugh: 'assets/voice/wailong_laugh.mp3',   // 外星龙：哈哈哈哈哈哈哈哈哈
     meow: 'assets/voice/meow.mp3',      // 大运战后惨叫（LX 指定，高音量）
-    stone_boom: 'assets/voice/stone_boom.mp3'  // 讲解石自爆
+    stone_boom: 'assets/voice/stone_boom.mp3', // 讲解石自爆
+    rank_c: 'assets/voice/rank_c.mp3',
+    rank_b: 'assets/voice/rank_b.mp3',
+    rank_a: 'assets/voice/rank_a.mp3',
+    rank_p: 'assets/voice/rank_p.mp3',
+    rank_wheel: 'assets/voice/rank_wheel.mp3'
   },
   // 关键词 → 音源；按句中最早出现的关键词决定放哪段
   RULES: [

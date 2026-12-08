@@ -241,6 +241,8 @@ var Game = {
   pauseSel: 0,
   round: 1,
   wins: [0, 0],
+  // 本周目统计（结算评分用）
+  runStats: { melee: 0, ranged: 0, deaths: 0, maxCombo: 0 },
   duelWinner: 0,
   tutorial: null,
   bounds: [70, STAGE_W - 70],
@@ -249,6 +251,7 @@ var Game = {
     this.player = new Fighter(DEFS.jimi, 180);
     this.enemy = null;
     this.scene = 'title';
+    this.runStats = { melee: 0, ranged: 0, deaths: 0, maxCombo: 0 };
   },
 
   /* 载入第 i 关（0 起） */
@@ -948,6 +951,32 @@ var Game = {
     }
   },
 
+  statHit: function (kind, dmg) {
+    if (!this.runStats || !(dmg > 0)) return;
+    if (kind === 'ranged') this.runStats.ranged += dmg;
+    else this.runStats.melee += dmg;
+  },
+
+  // 结算评级：P > A > B > C；远程伤害占比过半触发隐藏评级「轮椅」
+  calcRank: function () {
+    var st = this.runStats || { melee: 0, ranged: 0, deaths: 0, maxCombo: 0 };
+    var total = st.melee + st.ranged;
+    var rangedPct = total > 0 ? st.ranged / total : 0;
+    if (total >= 200 && rangedPct >= 0.70) {
+      return { key: 'wheel', label: '轮椅', voice: 'rank_wheel', color: '#9fd8ff', glow: '150,215,255', pct: rangedPct };
+    }
+    if (typeof Progress !== 'undefined' && Progress.allPerfect()) {
+      return { key: 'p', label: 'P', voice: 'rank_p', color: '#ffe28a', glow: '255,226,138', pct: rangedPct };
+    }
+    if (typeof Progress !== 'undefined' && Progress.perfect >= 10) {
+      return { key: 'a', label: 'A', voice: 'rank_a', color: '#ff9f6a', glow: '255,159,106', pct: rangedPct };
+    }
+    if (st.deaths === 0) {
+      return { key: 'b', label: 'B', voice: 'rank_b', color: '#9fe0b0', glow: '159,224,176', pct: rangedPct };
+    }
+    return { key: 'c', label: 'C', voice: 'rank_c', color: '#c8c2b0', glow: '200,194,176', pct: rangedPct };
+  },
+
   setPhase: function (p) { this.phase = p; this.phaseT = 0; },
 
   update: function (dt) {
@@ -965,6 +994,14 @@ var Game = {
     }
     G.t += dt;
     BGM.update(dt);
+    // 本周目统计：最大连击 + 死亡次数（剧情战才计）
+    if (this.scene === 'play' && this.player && !this.smash) {
+      var cNow = this.player.combo || 0;
+      if (cNow > this.runStats.maxCombo) this.runStats.maxCombo = cNow;
+      if (!this.player.alive) {
+        if (!this.__deathFlag) { this.runStats.deaths++; this.__deathFlag = true; }
+      } else this.__deathFlag = false;
+    }
     if (this.banner) {
       this.banner.t += dt;
       if (this.banner.t > 1.3) this.banner = null;
@@ -1638,6 +1675,38 @@ var Game = {
         // 机战王结语必须按 J 才进 THE END，不允许计时自动跳过
         if (this.phaseT > 2.8 && (G.hit('KeyJ') || G.hit('Enter'))) {
           BGM.stop();
+          // 进结算：评分按整周目统计
+          this.setHint(false);
+          this.resultT = 0;
+          this.resultStep = 0;
+          this.resultRank = this.calcRank();
+          this.resultVoiceDone = false;
+          this.resultFlash = 0;
+          this.setPhase('result');
+        }
+        break;
+      }
+
+      case 'result': {
+        // 结算：数据逐条浮现 → 评级 + 语音 → 按 J 进 THE END（无 BGM）
+        this.resultT += dt;
+        var rows = 5, stepDur = 0.5;
+        var want = Math.min(rows, Math.floor(this.resultT / stepDur) + 1);
+        while (this.resultStep < want) {
+          this.resultStep++;
+          SFX.ui();
+        }
+        var rankAt = rows * stepDur + 0.5;
+        if (this.resultT >= rankAt && !this.resultVoiceDone) {
+          this.resultVoiceDone = true;
+          this.resultFlash = 0.7;
+          if (typeof VO !== 'undefined' && VO.play) VO.play(this.resultRank.voice);
+          SFX.specialImpact();
+          G.flash = 0.35; G.flashColor = '255,240,200';
+        }
+        if (this.resultFlash > 0) this.resultFlash = Math.max(0, this.resultFlash - dt);
+        if (this.resultVoiceDone && this.resultT > rankAt + 0.9 &&
+            (G.hit('KeyJ') || G.hit('Enter'))) {
           this.setPhase('ending');
         }
         break;
@@ -1840,6 +1909,98 @@ var Game = {
   },
 
   /* ---------- 绘制 ---------- */
+  drawResult: function (g) {
+    var T = this.resultT || 0;
+    var bg = g.createLinearGradient(0, 0, 0, G.H);
+    bg.addColorStop(0, '#0a0710'); bg.addColorStop(0.5, '#1a1024'); bg.addColorStop(1, '#07050c');
+    g.fillStyle = bg; g.fillRect(0, 0, G.W, G.H);
+    // 放射底纹
+    g.save(); g.globalAlpha = 0.09; g.strokeStyle = '#ffd98a'; g.lineWidth = 1;
+    for (var i = 0; i < 24; i++) {
+      var ang = i * Math.PI * 2 / 24 + T * 0.05;
+      g.beginPath(); g.moveTo(G.W / 2, G.H / 2);
+      g.lineTo(G.W / 2 + Math.cos(ang) * 900, G.H / 2 + Math.sin(ang) * 900); g.stroke();
+    }
+    g.restore();
+
+    UI.txtOut(g, '通关结算', 42, 54, 30, '#ffe9c6', 'rgba(18,8,14,.9)', 6, 'left');
+    UI.txt(g, '本周目战绩', 44, 78, 13, 'rgba(220,200,176,.75)', 'left');
+
+    var cx = 352, top = 96, gap = 72;
+    var rows = 5;
+    var grow = clamp(T / 0.45, 0, 1);
+    g.save();
+    g.strokeStyle = '#8a5a32'; g.lineWidth = 9; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(cx, top); g.lineTo(cx, top + (rows - 1) * gap * grow + 30 * grow); g.stroke();
+    g.strokeStyle = 'rgba(255,214,150,.5)'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(cx - 2, top); g.lineTo(cx - 2, top + (rows - 1) * gap * grow + 30 * grow); g.stroke();
+    g.restore();
+
+    var st = this.runStats || { melee: 0, ranged: 0, deaths: 0, maxCombo: 0 };
+    var total = Math.round((st.melee || 0) + (st.ranged || 0));
+    var pct = this.resultRank ? this.resultRank.pct : 0;
+    var data = [
+      ['PERFECT', String((typeof Progress !== 'undefined' ? Progress.perfect : 0)) + ' 次'],
+      ['最大连击', String(st.maxCombo || 0) + ' 连'],
+      ['总伤害', String(total)],
+      ['远程占比', Math.round(pct * 100) + '%'],
+      ['失败次数', String(st.deaths || 0) + ' 次']
+    ];
+    for (var k = 0; k < rows; k++) {
+      var at = 0.28 + k * 0.5;
+      if (T < at) continue;
+      var kk = clamp((T - at) / 0.26, 0, 1);
+      var pop = 1 + Math.sin(kk * Math.PI) * 0.26;
+      var y = top + 18 + k * gap;
+      var r = 21 * (0.45 + 0.55 * kk) * pop;
+      g.save();
+      g.globalAlpha = clamp(kk * 1.6, 0, 1);
+      var gg = g.createRadialGradient(cx - r * 0.35, y - r * 0.4, r * 0.2, cx, y, r);
+      gg.addColorStop(0, '#ffb27a'); gg.addColorStop(0.6, '#d1442f'); gg.addColorStop(1, '#7d1d14');
+      g.fillStyle = gg;
+      g.beginPath(); g.arc(cx, y, r, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = 'rgba(255,225,180,.75)'; g.lineWidth = 2; g.stroke();
+      g.fillStyle = 'rgba(255,255,255,.5)';
+      g.beginPath(); g.arc(cx - r * 0.34, y - r * 0.38, r * 0.22, 0, Math.PI * 2); g.fill();
+      g.restore();
+
+      var slide = (1 - kk) * 26;
+      g.save(); g.globalAlpha = clamp(kk * 1.5, 0, 1);
+      UI.txt(g, data[k][0], cx + 58 - slide, y - 2, 15, 'rgba(226,208,182,.9)', 'left');
+      UI.txtOut(g, data[k][1], cx + 58 - slide, y + 24, 25, '#fff0c8', 'rgba(20,8,14,.9)', 5, 'left');
+      g.restore();
+    }
+
+    var rankAt = rows * 0.5 + 0.5;
+    if (T >= rankAt && this.resultRank) {
+      var rk = this.resultRank;
+      var rk2 = clamp((T - rankAt) / 0.35, 0, 1);
+      var sc = 1.5 - 0.5 * rk2;
+      var isWheel = rk.key === 'wheel';
+      g.save();
+      g.globalAlpha = rk2;
+      g.translate(716, 268);
+      g.scale(sc, sc);
+      UI.txtOut(g, isWheel ? '轮椅' : rk.label, 0, 0, isWheel ? 88 : 138, rk.color, 'rgba(16,6,12,.95)', 10, 'center');
+      g.restore();
+      g.save(); g.globalAlpha = rk2;
+      UI.txt(g, isWheel ? '远程伤害占比过高' : ('评级 ' + rk.label), 716, 330, 15, 'rgba(240,220,196,.82)', 'center');
+      g.restore();
+      g.save();
+      g.globalAlpha = 0.28 * rk2;
+      g.strokeStyle = 'rgba(' + rk.glow + ',1)';
+      g.lineWidth = 3;
+      g.beginPath(); g.arc(716, 244, 118 + Math.sin(T * 3) * 8, 0, Math.PI * 2); g.stroke();
+      g.restore();
+    }
+
+    if (this.resultVoiceDone && this.resultT > rows * 0.5 + 1.4) {
+      g.save(); g.globalAlpha = 0.6 + Math.sin(T * 4) * 0.2;
+      UI.txt(g, '按 J 结束', G.W / 2, G.H - 28, 15, 'rgba(255,235,205,.9)', 'center');
+      g.restore();
+    }
+  },
+
   drawSkinUnlock: function (g) {
     var bg = g.createLinearGradient(0, 0, 0, G.H);
     bg.addColorStop(0, '#090611'); bg.addColorStop(0.55, '#21122c'); bg.addColorStop(1, '#08070d');
@@ -1889,6 +2050,7 @@ var Game = {
     g.clearRect(0, 0, G.W, G.H);
 
     if (this.phase === 'skinUnlock') { this.drawSkinUnlock(g); return; }
+    if (this.phase === 'result') { this.drawResult(g); return; }
     if (this.phase === 'flatCat' || this.phase === 'defeat') {
       this.drawEnding(g);
       return;
@@ -3052,6 +3214,20 @@ var Game = {
     Progress.skins.jiniang = true; Progress.skins.maodie_chan = true;
     refreshMultiRoster();
     Game.enterSmash(0, 'duel', SKIN_DEFS.jiniang, SKIN_DEFS.maodie_chan);
+    G.hitstop = 9999;
+  }
+  if (G.debug === 'result' || G.debug === 'result2' || G.debug === 'result3') {
+    Game.runStats = G.debug === 'result2'
+      ? { melee: 180, ranged: 940, deaths: 2, maxCombo: 14 }
+      : { melee: 1180, ranged: 420, deaths: 1, maxCombo: 27 };
+    Progress.perfect = G.debug === 'result2' ? 6 : 12;
+    if (G.debug === 'result3') Progress.perfectStages = [true, true, true, true, true, true, true, true, true, true];
+    Game.resultT = 4.6; Game.resultStep = 5;
+    Game.resultRank = Game.calcRank();
+    Game.resultVoiceDone = true;
+    Game.setHint(false);
+    Game.setPhase('result');
+    Game.phaseT = 3.6;
     G.hitstop = 9999;
   }
   if (G.debug === 'titleunlock') {
