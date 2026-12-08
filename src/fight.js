@@ -955,6 +955,8 @@ var Combat = {
   },
 
   shotHit: function (d, s) {
+    // 结算统计：玩家打出的远程伤害
+    if (typeof Game !== 'undefined' && Game.statHit && d !== Game.player) Game.statHit('ranged', s.dmg);
     var hitX = d.x - s.dir * 10;
     var hitY = G.GY - s.y;
     if (Game.smash) {
@@ -1083,6 +1085,7 @@ var Combat = {
                 d.state === 'airdive' || d.state === 'nova' || d.state === 'grab' ||
                 d.state === 'longarm')) ? 1.18 : 1;
     var dmg = Math.max(1, Math.round(mv.dmg * (a.dmgMul || 1) * scale * vuln));
+    if (typeof Game !== 'undefined' && Game.statHit && d !== Game.player) Game.statHit('melee', dmg);
     d.hp = Math.max(0, d.hp - dmg);
 
     // 霸体：蓄力技/重击不被打断，只掉血。
