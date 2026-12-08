@@ -248,7 +248,8 @@ var BGM = {
     dingdongji: 1.62,     // -20.2 -> -16.0
     nilao: 1.35,          // -18.6 -> -16.0
     stone_ending: 1.50,   // -19.5 -> -16.0
-    battle: 1.45          // -19.2 -> -16.0
+    battle: 1.45,         // -19.2 -> -16.0
+    yuren: 1.08           // 鱼人众剧情：再抬 8%
   },
   gainOf: function (k) { return (this.GAIN && this.GAIN[k]) || 1; },
   FADE_IN: 2.0,
@@ -274,7 +275,7 @@ var BGM = {
     stone_ending: 'assets/bgm_stone_ending.mp3',   // 讲解石战后剧情·原曲 + 重金属伴奏
     charSelect: 'assets/bgm_charselect.mp3',       // 选人界面专属（原 battle_2，已移出战斗池）
     worldmap: 'assets/bgm_worldmap.mp3',          // 大地图专属
-    worldmap_xmas: 'assets/bgm_worldmap_xmas.mp3', // 终极解锁后的大地图曲
+    worldmap_xmas: 'assets/bgm_worldmap_xmas_v2.mp3', // 终极解锁后的大地图曲（去掉前 64 秒）
     stone_legend: 'assets/bgm_stone_legend.mp3'  // 讲解石战后黑屏字幕专属
   },
   BATTLE_POOL: ['battle_1', 'battle_3', 'battle_4', 'battle_5', 'battle_6'],
