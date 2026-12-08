@@ -3216,19 +3216,33 @@ var Game = {
     Game.enterSmash(0, 'duel', SKIN_DEFS.jiniang, SKIN_DEFS.maodie_chan);
     G.hitstop = 9999;
   }
-  if (G.debug === 'result' || G.debug === 'result2' || G.debug === 'result3') {
-    Game.runStats = G.debug === 'result2'
-      ? { melee: 180, ranged: 940, deaths: 2, maxCombo: 14 }
-      : { melee: 1180, ranged: 420, deaths: 1, maxCombo: 27 };
-    Progress.perfect = G.debug === 'result2' ? 6 : 12;
-    if (G.debug === 'result3') Progress.perfectStages = [true, true, true, true, true, true, true, true, true, true];
-    Game.resultT = 4.6; Game.resultStep = 5;
+  if (G.debug === 'result' || G.debug === 'result2' || G.debug === 'result3' ||
+      G.debug === 'resultb' || G.debug === 'resultc') {
+    Game.loadStage(9);
+    Game.scene = 'play';
+    if (G.debug === 'result2') {
+      Game.runStats = { melee: 180, ranged: 940, deaths: 2, maxCombo: 14 };
+      Progress.perfect = 6;
+    } else if (G.debug === 'resultb') {
+      Game.runStats = { melee: 900, ranged: 120, deaths: 0, maxCombo: 18 };
+      Progress.perfect = 4;
+    } else if (G.debug === 'resultc') {
+      Game.runStats = { melee: 700, ranged: 200, deaths: 3, maxCombo: 9 };
+      Progress.perfect = 2;
+    } else {
+      Game.runStats = { melee: 1180, ranged: 420, deaths: 1, maxCombo: 27 };
+      Progress.perfect = 12;
+    }
+    Progress.perfectStages = (G.debug === 'result3')
+      ? [true, true, true, true, true, true, true, true, true, true]
+      : [true, true, true, true, true, true, true, false, false, false];
+    var rtq = q.get('rt');
+    Game.resultT = rtq ? Math.max(0, parseFloat(rtq) || 0) : 0;
+    Game.resultStep = 0;
     Game.resultRank = Game.calcRank();
-    Game.resultVoiceDone = true;
+    Game.resultVoiceDone = false;
     Game.setHint(false);
     Game.setPhase('result');
-    Game.phaseT = 3.6;
-    G.hitstop = 9999;
   }
   if (G.debug === 'titleunlock') {
     Progress.titleSkin = true;
