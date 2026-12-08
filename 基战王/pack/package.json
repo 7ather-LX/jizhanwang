@@ -1,6 +1,6 @@
 {
   "name": "jizhanwang",
-  "version": "0.15.44",
+  "version": "0.15.45",
   "private": true,
   "description": "基战王 · 猫咪街霸",
   "main": "electron-main.js",

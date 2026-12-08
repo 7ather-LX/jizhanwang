@@ -274,6 +274,7 @@ var BGM = {
     stone_ending: 'assets/bgm_stone_ending.mp3',   // 讲解石战后剧情·原曲 + 重金属伴奏
     charSelect: 'assets/bgm_charselect.mp3',       // 选人界面专属（原 battle_2，已移出战斗池）
     worldmap: 'assets/bgm_worldmap.mp3',          // 大地图专属
+    worldmap_xmas: 'assets/bgm_worldmap_xmas.mp3', // 终极解锁后的大地图曲
     stone_legend: 'assets/bgm_stone_legend.mp3'  // 讲解石战后黑屏字幕专属
   },
   BATTLE_POOL: ['battle_1', 'battle_3', 'battle_4', 'battle_5', 'battle_6'],
