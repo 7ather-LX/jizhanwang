@@ -978,7 +978,8 @@ var Game = {
       return;
     }
     if (this.scene === 'map') {
-      BGM.play('worldmap');
+      // 终极奖励：解锁后大地图换圣诞主题曲
+      BGM.play((typeof Progress !== 'undefined' && Progress.titleSkin) ? 'worldmap_xmas' : 'worldmap');
       if (this.mapReturnLock > 0) { this.mapReturnLock -= dt; return; }
       WorldMap.update(dt);
       return;
@@ -2848,13 +2849,16 @@ var Game = {
       Progress.save();
       Game.showBanner(gotTitle ? '测试存档：新主视觉已解锁' : '测试存档：条件已填满', 2.2, { y: 132, size: 30, w: 560 });
     } else if (ev.code === 'F10') {
+      // 全清：F9 / F11 的解锁全部作废，回到初始状态
       Progress.perfect = 0;
       Progress.perfectStages = [false, false, false, false, false, false, false, false, false, false];
       Progress.skins.jiniang = false;
       Progress.skins.maodie_chan = false;
+      Progress.smashWins = { chars: {}, maps: {} };
+      Progress.titleSkin = false;
       Progress.save();
       refreshMultiRoster();
-      Game.showBanner('测试存档：已还原为未解锁', 2.2, { y: 132, size: 30, w: 560 });
+      Game.showBanner('测试存档：已重置（皮肤与主视觉失效）', 2.4, { y: 132, size: 28, w: 660 });
     }
   });
 
