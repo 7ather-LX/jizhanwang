@@ -132,7 +132,6 @@ var WorldMap = (function () {
   var W = 1760;                       // 街长（含决斗场 + 旷野入口）
   var NODE_X = [200, 520, 840, 1160];
   var ARENA_X = 1430;                 // 决斗场入口
-  var GALLERY_X = 1300;               // 画廊入口（美术设定集）
   var GATE_X = 1668;                  // 旷野入口（打完大运后开启）
   var SPOTS = NODE_X.concat([ARENA_X]);   // 0-3 关卡招牌，4 决斗场
   var GROUND = 446;                   // 人行道
@@ -142,6 +141,7 @@ var WorldMap = (function () {
   var WW = 1900;
   var WILD_X = [240, 580, 920, 1260, 1640]; // 对应 STAGES[5..9]
   var WILD_GATE_X = 96;                   // 返回大街的路口
+  var WILD_GALLERY_X = 1450;              // 画廊入口（星空）
   var REFIGHT_STREET_X = 50;              // 通关后「再战」石碑（大街最左）
   var REFIGHT_WILD_X = 1812;              // 通关后「再战」石碑（旷野最右）
   var WILD_GROUND = 452;
@@ -166,6 +166,12 @@ var WorldMap = (function () {
   function stageIdxOf(i) { return area === 'street' ? i : i + 5; }
 
   function debugWarp(x) { me.x = x; camX = Math.max(0, x - 460); }
+  function debugWild(x) {
+    area = 'wild';
+    me.x = x || WILD_X[0];
+    camX = clamp(me.x - 460, 0, WW - G.W);
+    sel = 0;
+  }
 
   function reset() {
     VO.stopAll(); SFX.stopAll();   // 离开关卡回大地图：截断长配音/音效
@@ -501,10 +507,10 @@ var WorldMap = (function () {
   }
 
   /* ---------- 画廊：路边画架 ---------- */
-  function galleryEasel(g, active) {
-    var nx = GALLERY_X - camX;
+  function galleryEasel(g, x, baseY0, active) {
+    var nx = x - camX;
     if (nx < -160 || nx > G.W + 160) return;
-    var baseY = GROUND - 6;
+    var baseY = baseY0;
     var up = active ? -4 : 0;
     g.save();
     g.translate(nx, baseY + up);
@@ -694,7 +700,7 @@ var WorldMap = (function () {
     }
 
     if (G.hit('KeyJ') || G.hit('Enter') || G.hit('Numpad1')) {
-      if (area === 'street' && Math.abs(me.x - GALLERY_X) < 96) {
+      if (area === 'wild' && Math.abs(me.x - WILD_GALLERY_X) < 96) {
         SFX.ui();
         Game.enterGallery();
         return;
@@ -928,6 +934,8 @@ var WorldMap = (function () {
     for (var i = 0; i < WILD_X.length; i++) {
       wildBoard(g, i, i === sel && Math.abs(me.x - WILD_X[i]) < 140);
     }
+    // 画廊入口（星空下的画架）
+    galleryEasel(g, WILD_GALLERY_X, WILD_GROUND - 6, Math.abs(me.x - WILD_GALLERY_X) < 96);
     // 返回大街的路口
     gateSign(g, WILD_GATE_X, '沈阳大街', '← 走回去', true, Math.abs(me.x - WILD_GATE_X) < 120);
     if (refightVisible()) refightMark(g, REFIGHT_WILD_X, WILD_GROUND,
@@ -955,7 +963,9 @@ var WorldMap = (function () {
     g.fillRect(G.W - 110, 0, 110, G.H);
 
     // 底部提示
-    if (Math.abs(me.x - WILD_GATE_X) < 120) {
+    if (Math.abs(me.x - WILD_GALLERY_X) < 96) {
+      UI.txt(g, '按 J 进入「画廊」—— 美术设定集', G.W / 2, G.H - 34, 17, 'rgba(255,226,170,.95)', 'center');
+    } else if (Math.abs(me.x - WILD_GATE_X) < 120) {
       UI.txt(g, '按 J 返回「沈阳大街」', G.W / 2, G.H - 34, 17, 'rgba(170,210,255,.95)', 'center');
     } else if (Math.abs(me.x - WILD_X[sel]) < 140) {
       var nm = STAGES[5 + sel].foe.name;
@@ -1006,8 +1016,6 @@ var WorldMap = (function () {
 
     // 招牌（按 x 排序，远的先画）
     for (var i = 0; i < NODE_X.length; i++) board(g, i, i === sel && Math.abs(me.x - NODE_X[i]) < 140);
-    // 画廊入口（地面画架，避开招牌层）
-    galleryEasel(g, Math.abs(me.x - GALLERY_X) < 96);
     // 决斗场标识
     arenaMark(g, sel === SPOTS.length - 1 && Math.abs(me.x - ARENA_X) < 140);
     // 旷野入口（打完大运后亮起）
@@ -1038,9 +1046,7 @@ var WorldMap = (function () {
     g.fillRect(G.W - 110, 0, 110, G.H);
 
     // 底部操作提示
-    if (area === 'street' && Math.abs(me.x - GALLERY_X) < 96) {
-      UI.txt(g, '按 J 进入「画廊」—— 美术设定集', G.W / 2, G.H - 34, 17, 'rgba(255,226,170,.95)', 'center');
-    } else if (Math.abs(me.x - GATE_X) < 120) {
+    if (Math.abs(me.x - GATE_X) < 120) {
       UI.txt(g, Progress.cleared[4] ? '按 J 前往「旷野」—— 第二阶段' : '夜里的旷野太危险 —— 先打败大运',
         G.W / 2, G.H - 34, 17, 'rgba(255,226,170,.95)', 'center');
     } else if (sel === SPOTS.length - 1 && Math.abs(me.x - ARENA_X) < 140) {
@@ -1068,7 +1074,8 @@ var WorldMap = (function () {
 
   return {
     reset: reset,
-    debugWarp: debugWarp, update: update, draw: draw, NODE_X: NODE_X,
+    debugWarp: debugWarp,
+    debugWild: debugWild, update: update, draw: draw, NODE_X: NODE_X,
     setArea: setArea, warp: warp, warpArena: warpArena, arriveGate: arriveGate,
     getX: function () { return me.x; },
     hasRefight: refightVisible, getArea: function () { return area; }
