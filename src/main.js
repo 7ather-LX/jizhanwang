@@ -3422,7 +3422,8 @@ var Game = {
     WorldMap.reset();
     Game.scene = 'map';
     var mx = q.get('mx');
-    if (mx) { WorldMap.debugWarp(parseFloat(mx)); G.hitstop = 9999; }
+    if (q.get('wild')) { WorldMap.debugWild(mx ? parseFloat(mx) : 0); G.hitstop = 9999; }
+    else if (mx) { WorldMap.debugWarp(parseFloat(mx)); G.hitstop = 9999; }
   }
   if (G.debug === 'story') {
     Game.loadStage(G.debugStage != null ? G.debugStage : 0);
