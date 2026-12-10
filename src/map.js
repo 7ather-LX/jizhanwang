@@ -141,7 +141,7 @@ var WorldMap = (function () {
   var WW = 1900;
   var WILD_X = [240, 580, 920, 1260, 1640]; // 对应 STAGES[5..9]
   var WILD_GATE_X = 96;                   // 返回大街的路口
-  var WILD_GALLERY_X = 1450;              // 画廊入口（星空）
+  var WILD_GALLERY_X = 1812;              // 画廊入口（星空右端，原再战点位）
   var REFIGHT_STREET_X = 50;              // 通关后「再战」石碑（大街最左）
   var REFIGHT_WILD_X = 1812;              // 通关后「再战」石碑（旷野最右）
   var WILD_GROUND = 452;
@@ -157,11 +157,11 @@ var WorldMap = (function () {
   function mapW() { return area === 'street' ? W : WW; }
   function mapGround() { return area === 'street' ? GROUND : WILD_GROUND; }
   function mapWalkY() { return area === 'street' ? WALK_Y : WILD_WALK; }
-  function refightX() { return area === 'street' ? REFIGHT_STREET_X : REFIGHT_WILD_X; }
+  function refightX() { return REFIGHT_STREET_X; }
   function refightVisible() { return Progress.all(); }
   function spots() {
     var base = area === 'street' ? SPOTS : WILD_X;
-    return refightVisible() ? base.concat([refightX()]) : base;
+    return (area === 'street' && refightVisible()) ? base.concat([REFIGHT_STREET_X]) : base;
   }
   function stageIdxOf(i) { return area === 'street' ? i : i + 5; }
 
@@ -655,7 +655,7 @@ var WorldMap = (function () {
     if (toast) { toast.t -= dt; if (toast.t <= 0) toast = null; }
     if (refightArmed > 0) refightArmed -= dt;
     var rsList = spots();
-    var refIdx = refightVisible() ? rsList.length - 1 : -1;
+    var refIdx = (area === 'street' && refightVisible()) ? rsList.length - 1 : -1;
     var nearRefight = refIdx >= 0 && sel === refIdx && Math.abs(me.x - refightX()) < 105;
     if (!nearRefight && refightArmed > 0) refightArmed = 0;
 
@@ -938,8 +938,6 @@ var WorldMap = (function () {
     galleryEasel(g, WILD_GALLERY_X, WILD_GROUND - 6, Math.abs(me.x - WILD_GALLERY_X) < 96);
     // 返回大街的路口
     gateSign(g, WILD_GATE_X, '沈阳大街', '← 走回去', true, Math.abs(me.x - WILD_GATE_X) < 120);
-    if (refightVisible()) refightMark(g, REFIGHT_WILD_X, WILD_GROUND,
-      sel === spots().length - 1 && Math.abs(me.x - REFIGHT_WILD_X) < 105);
 
     walker(g, WILD_WALK);
 
