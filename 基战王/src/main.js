@@ -376,6 +376,17 @@ var Game = {
   },
 
   /* 决斗场：大乱斗（选图 + 选模式） */
+  enterGallery: function () {
+    this.setHint(false);
+    this.scene = 'gallery';
+    if (typeof Gallery !== 'undefined') Gallery.open();
+  },
+  exitGallery: function () {
+    this.scene = 'map';
+    this.setHint(true);
+    SFX.ui();
+  },
+
   enterDuelMenu: function () {
     this.setHint(true);
     VO.stopAll(); SFX.stopAll();
@@ -1012,6 +1023,11 @@ var Game = {
         WorldMap.reset();
         this.scene = 'map';
       }
+      return;
+    }
+    if (this.scene === 'gallery') {
+      BGM.play((typeof Progress !== 'undefined' && Progress.titleSkin) ? 'worldmap_xmas' : 'worldmap');
+      Gallery.update(dt);
       return;
     }
     if (this.scene === 'map') {
@@ -2214,6 +2230,7 @@ var Game = {
       return;
     }
 
+    if (this.scene === 'gallery') { Gallery.draw(g); return; }
     if (this.scene === 'map') { WorldMap.draw(g); return; }
     if (this.scene === 'duelMenu') { UI.duelMenu(g, this.menuMap, this.menuMode); return; }
     if (this.scene === 'charSelect') {
@@ -3244,6 +3261,18 @@ var Game = {
     Game.setHint(false);
     Game.setPhase('result');
   }
+  if (G.debug === 'gallery') {
+    Game.enterGallery();
+    var gi = parseInt(q.get('gi') || '0', 10) || 0;
+    Gallery.cursor = Math.max(0, Math.min(gi, Gallery.ITEMS.length - 1));
+    Gallery.preloadPage();
+    if (q.get('big')) {
+      Gallery.view = 'big';
+      Gallery.viewT = 1;
+      Gallery.ensure(Gallery.cursor);
+    }
+    G.hitstop = 9999;
+  }
   if (G.debug === 'titleunlock') {
     Progress.titleSkin = true;
     Progress.save();
@@ -3392,6 +3421,8 @@ var Game = {
     for (var ci = 0; ci < cl; ci++) Progress.cleared[ci] = true;
     WorldMap.reset();
     Game.scene = 'map';
+    var mx = q.get('mx');
+    if (mx) { WorldMap.debugWarp(parseFloat(mx)); G.hitstop = 9999; }
   }
   if (G.debug === 'story') {
     Game.loadStage(G.debugStage != null ? G.debugStage : 0);
