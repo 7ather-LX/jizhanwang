@@ -132,6 +132,7 @@ var WorldMap = (function () {
   var W = 1760;                       // 街长（含决斗场 + 旷野入口）
   var NODE_X = [200, 520, 840, 1160];
   var ARENA_X = 1430;                 // 决斗场入口
+  var GALLERY_X = 1300;               // 画廊入口（美术设定集）
   var GATE_X = 1668;                  // 旷野入口（打完大运后开启）
   var SPOTS = NODE_X.concat([ARENA_X]);   // 0-3 关卡招牌，4 决斗场
   var GROUND = 446;                   // 人行道
@@ -163,6 +164,8 @@ var WorldMap = (function () {
     return refightVisible() ? base.concat([refightX()]) : base;
   }
   function stageIdxOf(i) { return area === 'street' ? i : i + 5; }
+
+  function debugWarp(x) { me.x = x; camX = Math.max(0, x - 460); }
 
   function reset() {
     VO.stopAll(); SFX.stopAll();   // 离开关卡回大地图：截断长配音/音效
@@ -497,6 +500,49 @@ var WorldMap = (function () {
 
   }
 
+  /* ---------- 画廊：路边画架 ---------- */
+  function galleryEasel(g, active) {
+    var nx = GALLERY_X - camX;
+    if (nx < -160 || nx > G.W + 160) return;
+    var baseY = GROUND - 6;
+    var up = active ? -4 : 0;
+    g.save();
+    g.translate(nx, baseY + up);
+    if (active) { g.shadowColor = 'rgba(120,180,255,.65)'; g.shadowBlur = 18; }
+    // 高展架：立柱 + 两条斜腿
+    g.strokeStyle = '#7a5330'; g.lineWidth = 6; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(-30, 0); g.lineTo(-8, -120); g.stroke();
+    g.beginPath(); g.moveTo(30, 0); g.lineTo(8, -120); g.stroke();
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -204); g.stroke();
+    // 横撑
+    g.lineWidth = 4;
+    g.beginPath(); g.moveTo(-14, -60); g.lineTo(14, -60); g.stroke();
+    // 画板（举到头顶以上）
+    g.fillStyle = '#2a1c14';
+    g.fillRect(-46, -204, 92, 74);
+    g.fillStyle = active ? '#fdf6e3' : '#e8dfc8';
+    g.fillRect(-41, -199, 82, 64);
+    g.fillStyle = '#d1442f'; g.fillRect(-34, -191, 24, 18);
+    g.fillStyle = '#4a6fa8'; g.fillRect(-5, -187, 22, 11);
+    g.fillStyle = '#f0a13a'; g.fillRect(-21, -168, 34, 15);
+    g.fillStyle = '#8fae7a'; g.fillRect(15, -174, 17, 24);
+    g.strokeStyle = 'rgba(60,40,24,.55)'; g.lineWidth = 2;
+    g.strokeRect(-41, -199, 82, 64);
+    if (active) {
+      g.fillStyle = 'rgba(150,200,255,.8)';
+      g.beginPath(); g.arc(0, -214, 4, 0, Math.PI * 2); g.fill();
+    }
+    g.restore();
+    // 小招牌（画板下方）
+    g.save();
+    g.globalAlpha = active ? 1 : 0.82;
+    UI.panel(g, nx - 44, baseY - 250 + up, 88, 28, 7,
+      active ? 'rgba(20,40,70,.92)' : 'rgba(16,18,26,.84)',
+      active ? '#8fc4ff' : 'rgba(150,180,220,.35)', active ? 2 : 1);
+    UI.txt(g, '画 廊', nx, baseY - 230 + up, 16, active ? '#dbeaff' : 'rgba(200,215,235,.88)', 'center');
+    g.restore();
+  }
+
   /* ---------- 决斗场标识 ---------- */
   function arenaMark(g, active) {
     var nx = ARENA_X - camX;
@@ -648,6 +694,11 @@ var WorldMap = (function () {
     }
 
     if (G.hit('KeyJ') || G.hit('Enter') || G.hit('Numpad1')) {
+      if (area === 'street' && Math.abs(me.x - GALLERY_X) < 96) {
+        SFX.ui();
+        Game.enterGallery();
+        return;
+      }
       if (bd > 140) {
         toast = { text: '走近招牌再按 J', t: 1.2 };
       } else if (area === 'street' && sel === SPOTS.length - 1) {
@@ -955,6 +1006,8 @@ var WorldMap = (function () {
 
     // 招牌（按 x 排序，远的先画）
     for (var i = 0; i < NODE_X.length; i++) board(g, i, i === sel && Math.abs(me.x - NODE_X[i]) < 140);
+    // 画廊入口（地面画架，避开招牌层）
+    galleryEasel(g, Math.abs(me.x - GALLERY_X) < 96);
     // 决斗场标识
     arenaMark(g, sel === SPOTS.length - 1 && Math.abs(me.x - ARENA_X) < 140);
     // 旷野入口（打完大运后亮起）
@@ -985,7 +1038,9 @@ var WorldMap = (function () {
     g.fillRect(G.W - 110, 0, 110, G.H);
 
     // 底部操作提示
-    if (Math.abs(me.x - GATE_X) < 120) {
+    if (area === 'street' && Math.abs(me.x - GALLERY_X) < 96) {
+      UI.txt(g, '按 J 进入「画廊」—— 美术设定集', G.W / 2, G.H - 34, 17, 'rgba(255,226,170,.95)', 'center');
+    } else if (Math.abs(me.x - GATE_X) < 120) {
       UI.txt(g, Progress.cleared[4] ? '按 J 前往「旷野」—— 第二阶段' : '夜里的旷野太危险 —— 先打败大运',
         G.W / 2, G.H - 34, 17, 'rgba(255,226,170,.95)', 'center');
     } else if (sel === SPOTS.length - 1 && Math.abs(me.x - ARENA_X) < 140) {
@@ -1012,7 +1067,8 @@ var WorldMap = (function () {
   }
 
   return {
-    reset: reset, update: update, draw: draw, NODE_X: NODE_X,
+    reset: reset,
+    debugWarp: debugWarp, update: update, draw: draw, NODE_X: NODE_X,
     setArea: setArea, warp: warp, warpArena: warpArena, arriveGate: arriveGate,
     getX: function () { return me.x; },
     hasRefight: refightVisible, getArea: function () { return area; }
